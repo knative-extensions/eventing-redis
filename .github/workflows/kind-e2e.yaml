@@ -12,13 +12,11 @@ jobs:
       KO_DOCKER_REPO: kind.local
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Set up Go
-        uses: actions/setup-go@v2
-        with:
-          go-version: 1.21.x
+        uses: knative/actions/setup-go@main
       # - name: Install ko
       #   run: |
       #     GO111MODULE=on go get github.com/google/ko/cmd/ko
